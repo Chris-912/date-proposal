@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>a little something for you 💫</title>
+    <!-- Handwriting fonts added -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@400;700&family=Homemade+Apple&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- constellation overlay -->
+    <div class="constellation"></div>
+    
+    <!-- particle canvas for sparkles and effects -->
+    <canvas class="particle-canvas" id="particleCanvas"></canvas>
+    
+    <!-- floating elements container -->
+    <div class="floating-elements"></div>
+    
+    <!-- hidden secret message div -->
+    <div class="secret-message hidden" id="secretMessage"></div>
+    
+    <div class="container" id="container">
+        <div class="intro-screen" id="introScreen">
+            <h1 class="intro-line">hey<span class="name-highlight"></span></h1>
+            <p class="intro-text"></p>
+            <button class="cute-btn start-btn" id="startBtn"></button>
+        </div>
+
+        <!-- FIRST LETTER - Simple asking out letter (NO QUILL) -->
+        <div class="letter-screen hidden" id="letterScreen">
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">💌</div>
+                <div class="rune-overlay"></div>
+            </div>
+            <div class="letter-content hidden" id="letterContent">
+                <p class="handwritten" id="letterLine1"></p>
+                <p class="handwritten" id="letterLine2"></p>
+                <p class="handwritten" id="letterLine3"></p>
+                <p class="handwritten" id="letterLine4"></p>
+                <p class="handwritten" id="letterLine5"></p>
+                <button class="cute-btn continue-btn" id="continueBtn"></button>
+            </div>
+        </div>
+
+        <div class="question-screen hidden" id="questionScreen">
+            <h2 id="questionText"></h2>
+            <div class="button-pair">
+                <button class="cute-btn yes-btn" id="yesBtn"></button>
+                <button class="cute-btn no-btn" id="noBtn"></button>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN - Relationship Challenge -->
+        <div class="quiz-screen hidden" id="quizScreen">
+            <div class="quiz-header">
+                <h2>💕 Do you really know me? 💕</h2>
+                <p class="quiz-instruction">Answer at least 9 out of 10 questions correctly to unlock my letter! ✨</p>
+                <div class="quiz-progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p class="question-counter" id="questionCounter">Question <span id="currentQuestion">1</span> of 10</p>
+            </div>
+            
+            <div class="quiz-container">
+                <div class="quiz-question" id="quizQuestionContainer">
+                    <p class="question-text" id="quizQuestionText"></p>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <div class="custom-answer-container hidden" id="customAnswerInput">
+                        <p>What's the answer?</p>
+                        <input type="text" id="customInput" placeholder="Type your answer here...">
+                        <button class="cute-btn" id="submitCustomBtn">Submit ✨</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-feedback hidden" id="quizFeedback">
+                <p id="feedbackText"></p>
+                <button class="cute-btn next-question-btn" id="nextQuestionBtn">Next ➜</button>
+            </div>
+        </div>
+
+        <!-- QUIZ RESULT SCREEN -->
+        <div class="quiz-result-screen hidden" id="quizResultScreen">
+            <div class="result-container">
+                <h2 id="resultTitle"></h2>
+                <div class="score-display">
+                    <p class="score-text" id="scoreText"></p>
+                    <div class="score-circle">
+                        <span id="scorePercent">0%</span>
+                    </div>
+                </div>
+                <p id="resultMessage" class="result-message"></p>
+                <div id="resultActions">
+                    <button class="cute-btn unlock-letter-btn" id="unlockLetterBtn" style="display: none;">🔓 Unlock My Letter 💌</button>
+                    <button class="cute-btn retake-quiz-btn" id="retakeQuizBtn" style="display: none;">🔄 Try Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPATIBILITY PERCENTAGE SCREEN -->
+        <div class="compatibility-screen hidden" id="compatibilityScreen">
+            <div class="compatibility-container">
+                <h2 class="compat-title">✨ Calculating Our Compatibility ✨</h2>
+                
+                <div class="compatibility-meter">
+                    <div class="meter-background">
+                        <div class="meter-fill" id="meterFill"></div>
+                    </div>
+                    <div class="compatibility-circle">
+                        <span class="compat-percentage" id="compatPercent">0%</span>
+                    </div>
+                </div>
+                
+                <p class="compat-message" id="compatMessage"></p>
+                <p class="compat-hearts">💕 💕 💕</p>
+                
+                <button class="cute-btn continue-to-letter-btn" id="continueToLetterBtn">Continue to Your Letter 💌</button>
+            </div>
+        </div>
+
+        <!-- CELEBRATION SCREEN - Contains the heartfelt letter with QUILL + PAPER + TTS -->
+        <div class="celebration-screen hidden" id="celebrationScreen">
+            <h2 id="celebrationTitle"></h2>
+            
+            <!-- Heartfelt letter container with paper texture and quill -->
+            <div class="heartfelt-letter-container writing-paper" id="heartfeltLetter">
+                <div class="quill-pen hidden" id="heartfeltQuill">🪶</div>
+                
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine1"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine2"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine3"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine4"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine5"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine6"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine7"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine8"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine9"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine10"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine11"></p>
+                <p class="handwritten heartfelt-handwritten" id="heartfeltLine12"></p>
+            </div>
+            
+            <!-- TTS Controls -->
+            <div class="tts-controls" id="ttsControls">
+                <button class="cute-btn tts-btn" id="playTTSBtn">🔊 Read Letter Aloud</button>
+                <button class="cute-btn tts-btn hidden" id="stopTTSBtn">🔇 Stop Reading</button>
+            </div>
+            
+            <div class="date-details" id="dateDetails">
+                <p id="datePlace"></p>
+                <p id="dateTime"></p>
+                <p id="dateSurprise"></p>
+            </div>
+            <div class="memory-silhouettes hidden" id="memorySilhouettes">
+                <div class="silhouette">💑</div>
+                <div class="silhouette">🌸</div>
+                <div class="silhouette">🌙</div>
+                <div class="silhouette">✨</div>
+            </div>
+            <p class="final-note" id="finalNote"></p>
+            <div class="floating-hearts" id="floatingHearts"></div>
+        </div>
+
+        <!-- NAME MERGE ANIMATION SCREEN -->
+        <div class="name-merge-screen hidden" id="nameMergeScreen">
+            <div class="merge-container">
+                <div class="merge-title">✨ We Are One ✨</div>
+                
+                <div class="names-merge-area">
+                    <div class="name-left" id="nameLeft">Keith</div>
+                    <div class="merge-sparkles">
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">💕</span>
+                        <span class="sparkle">✨</span>
+                    </div>
+                    <div class="name-right" id="nameRight">Trina</div>
+                </div>
+                
+                <div class="merged-result hidden" id="mergedResult">
+                    <div class="merged-names">Leith ♥ Trina</div>
+                    <div class="heart-burst">
+                        <span class="burst-heart">💖</span>
+                        <span class="burst-heart">💕</span>
+                        <span class="burst-heart">💗</span>
+                        <span class="burst-heart">💓</span>
+                        <span class="burst-heart">💝</span>
+                    </div>
+                </div>
+                
+                <button class="cute-btn back-to-letter-btn" id="backToLetterBtn" style="display: none;">Back to Letter ❤️</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="music-controls hidden" id="musicControls">
+        <button class="music-btn" id="musicToggle"></button>
+        <audio id="bgMusic" loop>
+            <source id="musicSource" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- hidden input for secret codes -->
+    <input type="text" id="secretCodeInput" style="position: fixed; top: -100px; left: -100px; opacity: 0;" placeholder="secret code">
+
+    <!-- audio for pen scratch effect (optional) -->
+    <audio id="penScratch" preload="auto" style="display: none;">
+        <source src="music1/scratch.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="config.js"></script>
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Valentine's Website - Render Deployment Requirements
+# This is a static HTML/CSS/JavaScript website
+
+# Web Server for serving static files
+gunicorn==21.2.0
+flask==3.0.0
+
+# Optional: For development
+python-dotenv==1.0.0
+
+# Optional: For handling CORS if needed
+flask-cors==4.0.0
+
+# Note: This website is primarily static and can also be deployed as:
+# - A Render Static Site (recommended - no dependencies)
+# - A Python Flask app (using gunicorn)
+# - A Node.js app with http-server
+
+# To deploy on Render:
+# 1. Push code to GitHub
+# 2. Create Render Web Service
+# 3. Build command: pip install -r requirements.txt
+# 4. Start command: gunicorn app:app (if using Flask)
+#    OR: python -m http.server 8000 (simple Python server)
+#    OR: Use Render Static Site for zero-dependency deployment
+
